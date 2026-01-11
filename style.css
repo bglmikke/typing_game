@@ -1,0 +1,323 @@
+:root {
+    --bg-color: #0d0e15;
+    --text-primary: #e0e6ed;
+    --text-dim: #545d6a;
+    --accent-cyan: #00f3ff;
+    --accent-pink: #ff0055;
+    --accent-green: #00ff9d;
+    --glass-bg: rgba(20, 22, 30, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-ui: 'Share Tech Mono', monospace;
+    --font-jp: 'Noto Sans JP', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-jp);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Dynamic Background */
+.background-globes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.globe {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: drift 20s infinite alternate ease-in-out;
+}
+
+.globe-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--accent-cyan);
+    top: -100px;
+    left: -100px;
+}
+
+.globe-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-pink);
+    bottom: -50px;
+    right: -50px;
+    animation-delay: -5s;
+}
+
+.globe-3 {
+    width: 300px;
+    height: 300px;
+    background: #7000ff;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-duration: 30s;
+}
+
+@keyframes drift {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(30px, 50px) scale(1.1);
+    }
+}
+
+/* App Layout */
+.app-container {
+    width: 100%;
+    max-width: 900px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    position: relative;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    z-index: 10;
+}
+
+h1 {
+    font-family: var(--font-ui);
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+.highlight {
+    color: var(--accent-cyan);
+    text-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.stats-bar {
+    display: flex;
+    gap: 2rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.stat-item .label {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+.stat-item .value {
+    font-family: var(--font-ui);
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+main {
+    flex: 1;
+    position: relative;
+    border-radius: 12px;
+    background: rgba(13, 14, 21, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+    /* Important for game mechanics */
+    display: flex;
+    justify-content: center;
+}
+
+/* Game Text Area */
+#text-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* No overflow scroll, we handle movement manually or via relative positioning */
+}
+
+.typing-line {
+    position: absolute;
+    /* We will control 'top' via JS */
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    transition: color 0.1s;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.typing-line .token {
+    position: relative;
+    display: inline-block;
+    color: var(--text-dim);
+    margin-right: 1px;
+    font-family: var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.typing-line .token.correct {
+    color: var(--accent-green);
+    text-shadow: 0 0 8px rgba(0, 255, 157, 0.5);
+}
+
+.typing-line .token.incorrect {
+    color: var(--accent-pink);
+    text-decoration: underline;
+}
+
+.typing-line .token.current {
+    /* Cursor effect */
+    background: rgba(0, 243, 255, 0.2);
+    border-bottom: 2px solid var(--accent-cyan);
+}
+
+.typing-line .token .typed {
+    color: var(--accent-green);
+    text-shadow: 0 0 5px rgba(0, 255, 157, 0.3);
+}
+
+.typing-line .romaji-text {
+    display: block;
+    font-size: 0.6em;
+    /* Slightly larger than before */
+    margin-top: 4px;
+}
+
+/* Overlays */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(5, 5, 8, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.glass-panel {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+    padding: 3rem 4rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    max-width: 500px;
+    width: 90%;
+}
+
+.glass-panel h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-ui);
+}
+
+.glass-panel h2.danger {
+    color: var(--accent-pink);
+}
+
+.glass-panel h2.success {
+    color: var(--accent-green);
+}
+
+.instruction {
+    color: #aaa;
+    margin-bottom: 2rem;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+/* Buttons */
+.glow-button {
+    background: transparent;
+    color: var(--accent-cyan);
+    font-family: var(--font-ui);
+    font-size: 1.2rem;
+    padding: 1rem 3rem;
+    border: 1px solid var(--accent-cyan);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.glow-button:hover {
+    background: var(--accent-cyan);
+    color: #000;
+    box-shadow: 0 0 20px var(--accent-cyan);
+}
+
+footer {
+    text-align: center;
+    padding-top: 1rem;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .typing-line {
+        font-size: 1.2rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .stats-bar {
+        gap: 1rem;
+    }
+
+    .glass-panel {
+        padding: 2rem;
+    }
+}

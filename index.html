@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Type - Folktale Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <h1>SCROLL TYPE <span class="highlight">FOLKTALE</span></h1>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="label">TIME</span>
+                    <span class="value" id="time-display">0.00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">CPM</span>
+                    <span class="value" id="cpm-display">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">PROGRESS</span>
+                    <span class="value" id="progress-display">0%</span>
+                </div>
+            </div>
+        </header>
+
+        <main id="game-area">
+            <div id="text-container">
+                <!-- Text lines will be injected here -->
+            </div>
+            
+            <div id="start-overlay" class="overlay active">
+                <div class="glass-panel">
+                    <h2>昔話タイピング</h2>
+                    <p>迫りくる物語を打ち切れ。</p>
+                    <p class="instruction">文章が上に消える前にタイプしてください。</p>
+                    <button id="start-btn" class="glow-button">START MISSION</button>
+                    <div class="difficulty-options">
+                        <!-- Future expansion -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-over-overlay" class="overlay">
+                <div class="glass-panel">
+                    <h2 class="danger">SYSTEM FAILURE</h2>
+                    <p id="fail-reason">Data lost in stream.</p>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="label">Score</span>
+                            <span class="value" id="final-score">0</span>
+                        </div>
+                    </div>
+                    <button id="retry-fail-btn" class="glow-button">RETRY</button>
+                </div>
+            </div>
+
+            <div id="success-overlay" class="overlay">
+                <div class="glass-panel">
+                    <h2 class="success">MISSION COMPLETE</h2>
+                    <p>Story successfully archived.</p>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="label">Time</span>
+                            <span class="value" id="success-time">0.00s</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">CPM</span>
+                            <span class="value" id="success-cpm">0</span>
+                        </div>
+                    </div>
+                    <button id="retry-success-btn" class="glow-button">NEXT STORY</button>
+                </div>
+            </div>
+            
+            <!-- Input capture hidden field for mobile support (optional) but we mainly listen to keydown -->
+            <input type="text" id="hidden-input" autocomplete="off" style="opacity: 0; position: absolute; top: -1000px;">
+        </main>
+        
+        <footer>
+            <div class="keyboard-hint">Type the highlighted romaji/kana</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
